@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа — Вариант 1</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .section {
+            background: white;
+            border-radius: 10px;
+ padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .section h2 {
+            margin-top: 0;
+            color: #333;
+            border-bottom: 2px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .line-container {
+            background-color: #eee;
+            padding: 30px;
+            text-align: center;
+            border-radius: 5px;
+        }
+        hr {
+            background-color: #333;
+            border: none;
+            transition: all 0.3s ease;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: inline-block;
+            width: 150px;
+            font-weight: bold;
+        }
+        input, select {
+            padding: 8px;
+            width: 250px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e8f5e9;
+            border-radius: 5px;
+            border-left: 4px solid #4CAF50;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+        .checkbox-group {
+            margin: 10px 0;
+        }
+        .checkbox-group label {
+            width: auto;
+            margin-right: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== ЗАДАНИЕ 1: Горизонтальная линия ========== -->
+    <div class="section">
+        <h2>Задание 1: Изменение размеров и положения горизонтальной линии</h2>
+        <div class="line-container">
+            <hr id="dynamicLine" style="width: 45%; height: 5px; margin: 0 auto;">
+        </div>
+        <div style="text-align: center; margin-top: 20px;">
+            <button onclick="changeWidth('25%')">Ширина 25%</button>
+            <button onclick="changeWidth('45%')">Ширина 45%</button>
+            <button onclick="changeWidth('75%')">Ширина 75%</button>
+            <button onclick="changeWidth('100%')">Ширина 100%</button>
+            <br><br>
+            <button onclick="changeHeight('2px')">Толщина 2px</button>
+            <button onclick="changeHeight('5px')">Толщина 5px</button>
+            <button onclick="changeHeight('10px')">Толщина 10px</button>
+            <br><br>
+            <button onclick="changePosition('left')">Выровнять влево</button>
+            <button onclick="changePosition('center')">Выровнять по центру</button>
+            <button onclick="changePosition('right')">Выровнять вправо</button>
+        </div>
+        <p><small>Текущая ширина: <span id="widthDisplay">45%</span> | Толщина: <span id="heightDisplay">5px</span> | Положение: <span id="posDisplay">центр</span></small></p>
+    </div>
+
+    <script>
+        const line = document.getElementById('dynamicLine');
+        
+        function changeWidth(percent) {
+            line.style.width = percent;
+            document.getElementById('widthDisplay').innerText = percent;
+        }
+        
+        function changeHeight(px) {
+            line.style.height = px;
+            document.getElementById('heightDisplay').innerText = px;
+        }
+        
+        function changePosition(pos) {
+            if (pos === 'left') {
+                line.style.margin = '0';
+                line.style.marginRight = 'auto';
+                document.getElementById('posDisplay').innerText = 'влево';
+            } else if (pos === 'center') {
+                line.style.margin = '0 auto';
+                document.getElementById('posDisplay').innerText = 'центр';
+            } else if (pos === 'right') {
+                line.style.margin = '0 0 0 auto';
+                document.getElementById('posDisplay').innerText = 'вправо';
+            }
+        }
+    </script>
+
+    <!-- ========== ЗАДАНИЕ 2: Анкета сотрудника ========== -->
+    <div class="section">
+        <h2>Задание 2: Анкета сотрудника</h2>
+        <form id="employeeForm">
+            <div class="form-group">
+                <label>Пол:</label>
+                <select id="gender" required>
+                    <option value="">Выберите...</option>
+                    <option value="Мужской">Мужской</option>
+                    <option value="Женский">Женский</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Место рождения (МР):</label>
+                <input type="text" id="birthplace" placeholder="Например: г. Москва" required>
+            </div>
+            <div class="form-group">
+                <label>Образование (ОБР):</label>
+                <select id="education" required>
+                    <option value="">Выберите...</option>
+                    <option value="Среднее">Среднее</option>
+                    <option value="Среднее специальное">Среднее специальное</option>
+                    <option value="Неоконченное высшее">Неоконченное высшее</option>
+                    <option value="Высшее">Высшее</option>
+                    <option value="Два и более высших">Два и более высших</option>
+                    <option value="Учёная степень">Учёная степень</option>
+                </select>
+            </div>
+            <button type="button" onclick="showEmployeeData()">Показать анкету</button>
+        </form>
+        <div id="employeeResult" class="result" style="display:none;"></div>
+    </div>
+
+    <script>
+        function showEmployeeData() {
+            const gender = document.getElementById('gender').value;
+            const birthplace = document.getElementById('birthplace').value;
+            const education = document.getElementById('education').value;
+            
+            if (!gender || !birthplace || !education) {
+                alert('Пожалуйста, заполните все поля анкеты сотрудника.');
+                return;
+            }
+            
+            const resultDiv = document.getElementById('employeeResult');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = `
+                <strong>📋 Анкета сотрудника:</strong><br>
+                ▪ Пол: ${gender}<br>
+                ▪ Место рождения: ${birthplace}<br>
+                ▪ Образование: ${education}
+            `;
+        }
+    </script>
+
+    <!-- ========== ЗАДАНИЕ 3: Анкета слушателя курсов ========== -->
+    <div class="section">
+        <h2>Задание 3: Анкета слушателя курсов повышения квалификации</h2>
+        <form id="courseForm">
+            <div class="form-group">
+                <label>Курс:</label>
+                <select id="course">
+                    <option value="первый">Первый (базовый)</option>
+                    <option value="второй">Второй (продвинутый)</option>
+                    <option value="третий">Третий (экспертный)</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Язык общения с преподавателем:</label>
+                <select id="language">
+                    <option value="Русский">Русский</option>
+                    <option value="Английский">Английский</option>
+                    <option value="Немецкий">Немецкий</option>
+                    <option value="Французский">Французский</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Продолжительность (ПР):</label>
+                <select id="duration">
+                    <option value="1">1 месяц (72 часа)</option>
+                    <option value="2">2 месяца (144 часа)</option>
+                    <option value="3">3 месяца (216 часов)</option>
+                    <option value="6">6 месяцев (432 часа)</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Форма образования (ФО):</label>
+                <select id="formEducation">
+                    <option value="очная">Очная</option>
+                    <option value="заочная">Заочная</option>
+                    <option value="дистанционная">Дистанционная</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Изучаемые дисциплины (ИД):</label>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="dis1" value="Программирование на Python"> 
+                    <label for="dis1">Программирование на Python</label><br>
+                    <input type="checkbox" id="dis2" value="Базы данных SQL"> 
+                    <label for="dis2">Базы данных SQL</label><br>
+                    <input type="checkbox" id="dis3" value="Веб-разработка"> 
+                    <label for="dis3">Веб-разработка</label><br>
+                    <input type="checkbox" id="dis4" value="Анализ данных"> 
+                    <label for="dis4">Анализ данных</label><br>
+                    <input type="checkbox" id="dis5" value="Кибербезопасность"> 
+                    <label for="dis5">Кибербезопасность</label>
+                </div>
+            </div>
+            
+            <button type="button" onclick="calculateCost()">Рассчитать стоимость</button>
+        </form>
+        
+        <div id="courseResult" class="result" style="display:none;"></div>
+    </div>
+
+    <script>
+        function calculateCost() {
+            // Получаем значения
+            const course = document.getElementById('course').value;
+            const language = document.getElementById('language').value;
+            const durationMonths = parseInt(document.getElementById('duration').value);
+            const formEducation = document.getElementById('formEducation').value;
+            
+            // Собираем выбранные дисциплины
+            const disciplines = [];
+            if (document.getElementById('dis1').checked) disciplines.push('Программирование на Python');
+            if (document.getElementById('dis2').checked) disciplines.push('Базы данных SQL');
+            if (document.getElementById('dis3').checked) disciplines.push('Веб-разработка');
+            if (document.getElementById('dis4').checked) disciplines.push('Анализ данных');
+            if (document.getElementById('dis5').checked) disciplines.push('Кибербезопасность');
+            
+            if (disciplines.length === 0) {
+                alert('Пожалуйста, выберите хотя бы одну изучаемую дисциплину.');
+                return;
+            }
+            
+            // Базовые стоимости за 1 месяц в зависимости от курса
+            let basePricePerMonth = 0;
+            switch(course) {
+                case 'первый': basePricePerMonth = 5000; break;
+                case 'второй': basePricePerMonth = 7000; break;
+                case 'третий': basePricePerMonth = 10000; break;
+            }
+            
+            // Коэффициент за язык (условно)
+            let languageCoeff = 1.0;
+            if (language !== 'Русский') languageCoeff = 1.2;
+            
+            // Коэффициент за форму образования
+            let formCoeff = 1.0;
+            switch(formEducation) {
+                case 'очная': formCoeff = 1.0; break;
+                case 'заочная': formCoeff = 0.85; break;
+                case 'дистанционная': formCoeff = 0.9; break;
+            }
+            
+            // Стоимость за дисциплины: каждая дисциплина +1000 руб. за весь курс
+            const disciplinesCost = disciplines.length * 1000;
+            
+            // Стоимость одного месяца обучения
+            const monthlyCost = basePricePerMonth * languageCoeff * formCoeff;
+            // Стоимость всего курса
+            const totalCost = monthlyCost * durationMonths + disciplinesCost;
+            
+            // Формируем результат
+            const resultDiv = document.getElementById('courseResult');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = `
+                <strong>🎓 Расчёт стоимости обучения:</strong><br><br>
+                <table>
+                    <tr><th>Параметр</th><th>Значение</th></tr>
+                    <tr><td>Курс</td><td>${course === 'первый' ? 'Первый (базовый)' : course === 'второй' ? 'Второй (продвинутый)' : 'Третий (экспертный)'}</td></tr>
+                    <tr><td>Язык общения</td><td>${language}</td></tr>
+                    <tr><td>Продолжительность</td><td>${durationMonths} месяц(ев)</td></tr>
+                    <tr><td>Форма образования</td><td>${formEducation === 'очная' ? 'Очная' : formEducation === 'заочная' ? 'Заочная' : 'Дистанционная'}</td></tr>
+                    <tr><td>Изучаемые дисциплины</td><td>${disciplines.join(', ')}</td></tr>
+                    <tr style="background-color:#d4edda;"><td><strong>Стоимость одного месяца</strong></td><td><strong>${monthlyCost.toFixed(2)} руб.</strong></td></tr>
+                    <tr style="background-color:#c3e6cb;"><td><strong>Стоимость всего обучения</strong></td><td><strong>${totalCost.toFixed(2)} руб.</strong></td></tr>
+                </table>
+                <p style="margin-top:10px; font-size:0.9em;">* Дополнительные дисциплины: +1000 руб. за каждую</p>
+            `;
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа — Вариант 1 (Строка и изображение)</title>
+     <link rel="stylesheet" href="style/eighth.css">
+</head>
+<body>
+    <div class="container">
+        <h1>📝 Лабораторная работа — Вариант 1</h1>
+        <div class="description">
+            Строка • Изображение с надписью и подписью
+        </div>
+
+        <!-- Строка с наведением -->
+        <div class="hover-string" id="hoverString">
+            ✨ Наведи на меня курсор ✨
+        </div>
+
+        <!-- Изображение с надписью на нем и подписью -->
+        <div class="image-container">
+            <div class="image-overlay" id="imageOverlay">
+                <div class="image-wrapper" id="imageWrapper">
+                    <img id="mainImage" src="https://picsum.photos/id/20/300/300" alt="Изображение">
+                </div>
+                <div class="overlay-text" id="overlayText">🌄 Пейзаж</div>
+            </div>
+            <div class="caption" id="caption">
+                📸 Нажми на меня (подпись станет синей)
+            </div>
+        </div>
+
+        <div class="info">
+            💡 <span>Интерактив:</span><br>
+            • Наведи на <span>строку</span> → шрифт 48pt, белый текст, голубой фон<br>
+            • Нажми на <span>изображение</span> → меняется картинка и текст надписи<br>
+            • Нажми на <span>подпись</span> → цвет подписи станет синим
+        </div>
+    </div>
+    <script src="scripts/eighthScript.js"></script>
+</body>
+</html>

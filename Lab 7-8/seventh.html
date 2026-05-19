@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа — Вариант 1 (Графические элементы)</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        /* Горизонтальное расположение элементов */
+        .gallery {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        /* Стиль для каждого графического элемента */
+        .image-card {
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .image-card img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+            display: block;
+        }
+
+        /* Эффект при наведении на изображение: увеличение на 25% */
+        .image-card img:hover {
+            transform: scale(1.25);
+        }
+
+        .image-card p {
+            margin-top: 10px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        /* Информационная панель */
+        .info {
+            margin-top: 40px;
+            padding: 15px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .info span {
+            font-weight: bold;
+            color: #764ba2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 Горизонтальная галерея</h1>
+        <div class="description">
+            📸 3 изображения • Горизонтальное расположение • При наведении — увеличение на 25% • При наведении — обмен местами
+        </div>
+
+        <div class="gallery" id="gallery">
+            <div class="image-card" data-index="0">
+                <img src="https://picsum.photos/id/1015/200/200" alt="Пейзаж 1">
+                <p>Гора</p>
+            </div>
+            <div class="image-card" data-index="1">
+                <img src="https://picsum.photos/id/104/200/200" alt="Пейзаж 2">
+                <p>Озеро</p>
+            </div>
+            <div class="image-card" data-index="2">
+                <img src="https://picsum.photos/id/107/200/200" alt="Пейзаж 3">
+                <p>Лес</p>
+            </div>
+        </div>
+
+        <div class="info">
+            💡 <span>Правила работы:</span> наведите курсор на любое изображение → оно увеличится на 25%, а изображения поменяются местами (первое со вторым, второе с третьим и т.д.). Попробуйте!
+        </div>
+    </div>
+
+    <script>
+        // Получаем контейнер и все карточки с изображениями
+        const gallery = document.getElementById('gallery');
+        let imageCards = Array.from(document.querySelectorAll('.image-card'));
+        
+        // Функция для обновления порядка элементов в DOM
+        function updateDOMOrder() {
+            // Пересобираем gallery в соответствии с новым порядком
+            imageCards.forEach(card => {
+                gallery.appendChild(card);
+            });
+        }
+        
+        // Функция для циклического обмена местами всех изображений
+        // При каждом вызове сдвигаем: первое становится последним, остальные сдвигаются влево
+        function swapImages() {
+            // Переставляем элементы в массиве: первый элемент перемещаем в конец
+            const firstCard = imageCards.shift();      // удаляем первый элемент
+            imageCards.push(firstCard);                // добавляем его в конец
+            
+            // Обновляем порядок в DOM
+            updateDOMOrder();
+        }
+        
+        // Добавляем обработчик наведения для всей галереи (делегирование событий)
+        gallery.addEventListener('mouseover', (event) => {
+            // Находим ближайшую карточку с изображением
+            const card = event.target.closest('.image-card');
+            if (!card) return;
+            
+            // Эффект увеличения уже выполняется через CSS (transform: scale(1.25))
+            // Дополнительно меняем местами изображения
+            swapImages();
+        });
+        
+        // Небольшой лог для отладки в консоли (по желанию можно убрать)
+        console.log('Галерея готова. При наведении на изображения они будут меняться местами и увеличиваться на 25%');
+    </script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shelter - Our pets</title>
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <div class="page page--pets">
+      <header class="header header--light">
+        <div class="container header__inner">
+          <a class="logo logo--dark" href="./index.html" aria-label="Shelter">
+            <span class="logo__title">Cozy House</span>
+            <span class="logo__subtitle">Shelter for pets in Boston</span>
+          </a>
+
+          <nav class="nav nav--dark" aria-label="Главное меню">
+            <a class="nav__link" href="./index.html">About the shelter</a>
+            <a class="nav__link nav__link--active" href="./pets.html">Our pets</a>
+            <a class="nav__link" href="./index.html#help">Help the shelter</a>
+            <a class="nav__link" href="./index.html#contacts">Contacts</a>
+          </nav>
+
+          <button class="burger burger--dark" type="button" aria-label="Открыть меню" aria-expanded="false">
+            <span class="burger__lines" aria-hidden="true"></span>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="section pets-page">
+          <div class="container">
+            <h1 class="h2 h2--center">Our friends who<br />are looking for a house</h1>
+
+            <div class="pets-grid" aria-label="Список питомцев">
+              <article class="pet-card">
+                <img class="pet-card__img" src="./images/pets-katrine.png" alt="Katrine" />
+                <h3 class="pet-card__name">Katrine</h3>
+                <button class="btn btn--secondary" type="button">Learn more</button>
+              </article>
+              <article class="pet-card">
+                <img class="pet-card__img" src="./images/pets-jennifer.png" alt="Jennifer" />
+                <h3 class="pet-card__name">Jennifer</h3>
+                <button class="btn btn--secondary" type="button">Learn more</button>
+              </article>
+              <article class="pet-card">
+                <img class="pet-card__img" src="./images/pets-woody.png" alt="Woody" />
+                <h3 class="pet-card__name">Woody</h3>
+                <button class="btn btn--secondary" type="button">Learn more</button>
+              </article>
+              <article class="pet-card">
+                <img class="pet-card__img" src="./images/pets-scarlet.png" alt="Scarlet" />
+                <h3 class="pet-card__name">Scarlet</h3>
+                <button class="btn btn--secondary" type="button">Learn more</button>
+              </article>
+              <article class="pet-card">
+                <img class="pet-card__img" src="./images/pets-charly.png" alt="Charly" />
+                <h3 class="pet-card__name">Charly</h3>
+                <button class="btn btn--secondary" type="button">Learn more</button>
+              </article>
+              <article class="pet-card">
+                <img class="pet-card__img" src="./images/pets-timmy.png" alt="Timmy" />
+                <h3 class="pet-card__name">Timmy</h3>
+                <button class="btn btn--secondary" type="button">Learn more</button>
+              </article>
+              <article class="pet-card">
+                <img class="pet-card__img" src="./images/pets-katrine.png" alt="Freddie" />
+                <h3 class="pet-card__name">Freddie</h3>
+                <button class="btn btn--secondary" type="button">Learn more</button>
+              </article>
+              <article class="pet-card">
+                <img class="pet-card__img" src="./images/pets-jennifer.png" alt="Sophia" />
+                <h3 class="pet-card__name">Sophia</h3>
+                <button class="btn btn--secondary" type="button">Learn more</button>
+              </article>
+            </div>
+
+            <div class="pagination" aria-label="Пагинация">
+              <button class="circle-btn" type="button" disabled aria-label="В начало">&laquo;</button>
+              <button class="circle-btn" type="button" disabled aria-label="Назад">&lsaquo;</button>
+              <button class="circle-btn circle-btn--active" type="button" aria-current="page">1</button>
+              <button class="circle-btn" type="button" aria-label="Вперед">&rsaquo;</button>
+              <button class="circle-btn" type="button" aria-label="В конец">&raquo;</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer" id="contacts">
+        <div class="container footer__inner">
+          <div class="footer__cols">
+            <div class="footer__col">
+              <h2 class="h2 footer__title">For questions and suggestions</h2>
+              <a class="footer-link" href="mailto:email@shelter.com">
+                <img class="footer-link__icon" src="./images/icon-email.svg" alt="" aria-hidden="true" />
+                <span class="footer-link__text">email@shelter.com</span>
+              </a>
+              <a class="footer-link" href="tel:+136745677554">
+                <img class="footer-link__icon" src="./images/icon-phone.svg" alt="" aria-hidden="true" />
+                <span class="footer-link__text">+13 674 567 75 54</span>
+              </a>
+            </div>
+
+            <div class="footer__col">
+              <h2 class="h2 footer__title">We are waiting for your visit</h2>
+              <a class="footer-link" href="#">
+                <img class="footer-link__icon" src="./images/icon-marker.png" alt="" aria-hidden="true" />
+                <span class="footer-link__text">1 Central Street, Boston (entrance from the store)</span>
+              </a>
+              <a class="footer-link" href="#">
+                <img class="footer-link__icon" src="./images/icon-marker.png" alt="" aria-hidden="true" />
+                <span class="footer-link__text">18 South Park, London</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer__media" aria-hidden="true">
+            <img class="footer__img" src="./images/footer-puppy.png" alt="" />
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var burger = document.querySelector('.burger');
+        var nav = document.querySelector('.nav');
+        if (!burger || !nav) return;
+
+        burger.addEventListener('click', function () {
+          var isOpen = burger.getAttribute('aria-expanded') === 'true';
+          burger.setAttribute('aria-expanded', String(!isOpen));
+          document.body.classList.toggle('menu-open', !isOpen);
+        });
+
+        document.addEventListener('click', function (e) {
+          if (!document.body.classList.contains('menu-open')) return;
+          var target = e.target;
+          if (target.closest('.nav') || target.closest('.burger')) return;
+          burger.setAttribute('aria-expanded', 'false');
+          document.body.classList.remove('menu-open');
+        });
+
+        nav.addEventListener('click', function (e) {
+          var link = e.target.closest('a');
+          if (!link) return;
+          burger.setAttribute('aria-expanded', 'false');
+          document.body.classList.remove('menu-open');
+        });
+      })();
+    </script>
+  </body>
+</html>

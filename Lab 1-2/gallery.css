@@ -1,0 +1,89 @@
+*{ box-sizing: border-box; }
+
+body{
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #ffffff;
+  color: #222;
+  height: 100vh;
+}
+
+.page-title{
+  margin: 0;
+  text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+  padding: 18px 0 0;
+}
+
+.frame{
+  width: 100vw;
+  height: calc(100vh - 70px);
+  margin: 0;
+  background: #f2f2f2;
+  padding: 18px;
+  border: 1px solid #dddddd;
+}
+
+.gallery{
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: 1fr 1fr;
+  gap: 18px;
+  height: 100%;
+}
+
+.tile{
+  margin: 0;
+  border: 1px solid #dddddd;
+  box-shadow: 0 2px 10px rgba(0,0,0,.15);
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.tile img{
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.tile--wide-top{
+  grid-column: 1 / span 2;
+  grid-row: 1;
+}
+
+.gallery .tile:nth-child(2){
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.gallery .tile:nth-child(3){
+  grid-column: 4;
+  grid-row: 1;
+}
+
+.gallery .tile:nth-child(4){
+  grid-column: 5;
+  grid-row: 1;
+}
+
+.gallery .tile:nth-child(5){
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.gallery .tile:nth-child(6){
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.gallery .tile:nth-child(7){
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.tile--wide-bottom{
+  grid-column: 4 / span 2;
+  grid-row: 2;
+}

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Лабораторная работа - Вариант 1</title>
+</head>
+<body>
+    <h2>Результаты выполнения заданий (Вариант 1)</h2>
+    <pre id="output"></pre>
+
+    <script>
+        // ========== ВЫВОД В КОНСОЛЬ И НА СТРАНИЦУ ==========
+        let outputText = "";
+
+        function log(message) {
+            console.log(message);
+            outputText += message + "\n";
+        }
+
+        // ========== ЗАДАЧА 1 ==========
+        // lang = "рус", используем оператор if
+        let lang = "рус";
+        let days;
+        if (lang === "рус") {
+            days = ["Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота", "Воскресенье"];
+        } else if (lang === "анг") {
+            days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+        } else if (lang === "бел") {
+            days = ["Панядзелак", "Аўторак", "Серада", "Чацвер", "Пятніца", "Субота", "Нядзеля"];
+        } else if (lang === "нем") {
+            days = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
+        }
+
+        log("Задача 1. Массив дней недели на русском:");
+        log(JSON.stringify(days));
+        log("----------------------------------------");
+
+        // ========== ЗАДАЧА 2 ==========
+        // строка 'abcde12345', k = 2
+        let str = "abcde12345";
+        let k = 2;
+        let char = str[k];
+        
+        // Проверка, является ли символ буквой
+        let isLetter = (char >= 'a' && char <= 'z') || (char >= 'A' && char <= 'Z');
+        
+        // Сумма всех цифр в строке
+        let sumDigits = 0;
+        for (let i = 0; i < str.length; i++) {
+            let ch = str[i];
+            if (ch >= '0' && ch <= '9') {
+                sumDigits += parseInt(ch);
+            }
+        }
+        let isSumEven = (sumDigits % 2 === 0);
+        
+        log("Задача 2.");
+        log("Строка: " + str);
+        log("Символ с номером " + k + " (индексация с 0): '" + char + "'");
+        log("Это буква? " + isLetter);
+        log("Сумма всех цифр в строке: " + sumDigits + ", она четная? " + isSumEven);
+        log("Результат (символ буква И сумма цифр четна): " + (isLetter && isSumEven));
+        log("----------------------------------------");
+
+        // ========== ЗАДАЧА 3 ==========
+        // Вводим дату: день = 15, месяц = 3, год = 2024
+        let day = 15;
+        let month = 3;
+        let year = 2024;
+        
+        // ВГ - время года
+        let season;
+        if (month === 12 || month === 1 || month === 2) {
+            season = "Зима";
+        } else if (month >= 3 && month <= 5) {
+            season = "Весна";
+        } else if (month >= 6 && month <= 8) {
+            season = "Лето";
+        } else {
+            season = "Осень";
+        }
+        
+        // ДМ - декада месяца
+        let decade;
+        if (day >= 1 && day <= 10) {
+            decade = "Первая декада";
+        } else if (day >= 11 && day <= 20) {
+            decade = "Вторая декада";
+        } else {
+            decade = "Третья декада";
+        }
+        
+        log("Задача 3.");
+        log("Дата: " + day + "." + month + "." + year);
+        log("Время года (ВГ): " + season);
+        log("Декада месяца (ДМ): " + decade);
+        log("----------------------------------------");
+
+        // ========== ЗАДАЧА 4 ==========
+        // Массив из 25 целых чисел
+        let arr = [];
+        // Заполняем числами от -50 до 50 для простоты (целые)
+        for (let i = 0; i < 25; i++) {
+            arr.push(Math.floor(Math.random() * 101) - 50);
+        }
+        
+        // СЧЭ - сумма четных элементов
+        let sumEven = 0;
+        for (let i = 0; i < arr.length; i++) {
+            if (arr[i] % 2 === 0) {
+                sumEven += arr[i];
+            }
+        }
+        
+        // ПЭНН - произведение элементов с нечетными номерами
+        // Номера элементов в задании: 1,2,3,...25
+        // В коде индексы: 0,1,2,...24
+        // Нечетные номера (1,3,5,...25) соответствуют четным индексам (0,2,4,...24)??? 
+        // Внимание: в задании "элементы с нечетными номерами" - это элементы под номерами 1,3,5,...,25
+        // В массиве индекс = номер - 1. Значит номер 1 -> индекс 0 (четный), номер 3 -> индекс 2 (четный)
+        // То есть нужно брать элементы с четными индексами (0,2,4,...)
+        let productOddIndex = 1;
+        let hasElement = false;
+        for (let i = 0; i < arr.length; i++) {
+            // Номер элемента = i+1. Если номер нечетный => (i+1) % 2 !== 0
+            if ((i + 1) % 2 !== 0) {
+                productOddIndex *= arr[i];
+                hasElement = true;
+            }
+        }
+        if (!hasElement) productOddIndex = 0;
+        
+        log("Задача 4.");
+        log("Массив из 25 целых чисел:");
+        log(JSON.stringify(arr));
+        log("Сумма четных элементов (СЧЭ): " + sumEven);
+        log("Произведение элементов с нечетными номерами (ПЭНН): " + productOddIndex);
+        log("----------------------------------------");
+        
+        // Вывод на страницу
+        document.getElementById("output").innerText = outputText;
+    </script>
+</body>
+</html>
